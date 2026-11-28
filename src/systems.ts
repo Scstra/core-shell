@@ -1,5 +1,5 @@
 /**
- * Os nove sistemas do CORERX.
+ * Os dez sistemas do CORERX.
  *
  * O nome conceitual é estável; a URL não. Cada sistema mora num domínio
  * próprio. O domínio de produção é o endereço canônico e uma configuração de
@@ -20,7 +20,8 @@ export type CoreSystemId =
   | 'cx'
   | 'work'
   | 'creators'
-  | 'search';
+  | 'search'
+  | 'fiscal';
 
 export interface CoreSystem {
   id: CoreSystemId;
@@ -40,6 +41,7 @@ export const CORE_SYSTEMS: CoreSystem[] = [
   { id: 'work', name: 'Work', description: 'Projetos, tarefas e melhoria contínua' },
   { id: 'creators', name: 'Creators', description: 'Creators e afiliados da Sem Costura' },
   { id: 'search', name: 'Search', description: 'SEO da Sem Costura' },
+  { id: 'fiscal', name: 'Fiscal', description: 'Fiscal, contabilidade e financeiro' },
 ];
 
 export type SystemUrls = Partial<Record<CoreSystemId, string>>;
@@ -55,6 +57,7 @@ export const LOVABLE_SYSTEM_URLS: Readonly<SystemUrls> = {
   work: 'https://work.semcostura.com',
   creators: 'https://creators.semcostura.com',
   search: 'https://search-semcostura.lovable.app',
+  fiscal: 'https://fiscal.semcostura.com',
 };
 
 /**

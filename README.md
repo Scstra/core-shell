@@ -1,7 +1,8 @@
 # @semcostura/core-shell
 
 Topo unificado do CORERX. Fonte única do header usado por **Customers**,
-**Commerce**, **Supply**, **Insights**, **Amplify**, **CX**, **Work** e **Creators**.
+**Commerce**, **Supply**, **Insights**, **Amplify**, **CX**, **Work**, **Creators**,
+**Search** e **Fiscal**.
 
 ## Por que fonte e não build
 
@@ -25,7 +26,7 @@ import '@semcostura/core-shell/core-shell.css';
 />
 ```
 
-Os oito sistemas aparecem por padrão. Um produto pode ocultar módulos com
+Os dez sistemas aparecem por padrão. Um produto pode ocultar módulos com
 `hiddenSystems`:
 
 ```tsx
@@ -60,6 +61,7 @@ VITE_CORE_URL_CX=https://cx.semcostura.com
 VITE_CORE_URL_WORK=https://work.semcostura.com
 VITE_CORE_URL_CREATORS=https://creators.semcostura.com
 VITE_CORE_URL_SEARCH=https://search-semcostura.lovable.app
+VITE_CORE_URL_FISCAL=https://fiscal.semcostura.com
 ```
 
 Sem prefixo `VITE_` também funciona (`CORE_URL_SUPPLY`), para consumidor que não
@@ -89,3 +91,12 @@ tela cheia na estação de corte.
 ```
 
 Use `type="submit"` nos botões primários e `type="button"` nos secundários. O pacote não envia e-mails, não mantém sessões, não verifica códigos nem concede acesso. `subtitle` e `note` são ajustáveis para preservar mensagens específicas de autorização.
+
+## Fiscal
+
+`fiscal` identifica o aplicativo fiscal, contábil e financeiro. A URL canônica
+planejada é `https://fiscal.semcostura.com`; o domínio e o aplicativo ainda
+precisam de verificação operacional antes da adoção desta revisão nos
+consumidores em produção. `VITE_CORE_URL_FISCAL` / `CORE_URL_FISCAL` permite
+apontar para o ambiente validado. O catálogo não concede permissões nem
+compartilha sessões: autenticação e autorização continuam no Fiscal.
