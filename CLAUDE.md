@@ -45,6 +45,10 @@ todos os consumidores, com a URL publicada e verificada
 `https://creators.semcostura.com`. O override `VITE_CORE_URL_CREATORS` /
 `CORE_URL_CREATORS` continua disponível por ambiente.
 
+## Fiscal (06/12/2026)
+
+O CORERX inclui o sistema `fiscal`, exibido como Fiscal, para fiscal, contabilidade e financeiro. A versão 2.12.0 mantém esse item visível em todos os consumidores, com a URL publicada `https://fiscal.semcostura.com`. O override `VITE_CORE_URL_FISCAL` / `CORE_URL_FISCAL` continua disponível por ambiente. O catálogo não concede permissão nem compartilha sessão.
+
 ## Login CORERX padronizado (29/09/2026)
 
 A tela de Creators é a referência visual do login de todos os sistemas internos. O componente `CoreLoginLayout` do core-shell centraliza cabeçalho, marca, tipografia, fundo, identificação do sistema, cartão do formulário e responsividade. Ajustes visuais comuns devem ser feitos nessa fonte e propagados aos consumidores, incluindo cópias vendorizadas. Formulários, magic link, código, callbacks, limites de reenvio e permissões continuam sob responsabilidade de cada sistema; padronização visual não cria acesso nem compartilha sessões. Manter estados de carregamento, sucesso e erro acessíveis e validar desktop e celular.
