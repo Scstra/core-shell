@@ -1,7 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import coreRxLogoUrl from './corerx-logo.png';
 import { CORE_SYSTEMS, type CoreSystemId, type SystemUrls } from './systems';
-
-const coreRxLogoUrl = new URL('./corerx-logo.png', import.meta.url).href;
 
 /**
  * Topo unificado do CORERX.
