@@ -24,6 +24,8 @@ export interface CoreUser {
 export interface CoreHeaderProps {
   system: CoreSystemId;
   systemUrls: SystemUrls;
+  /** Altura fixa da marca em px desde o HTML inicial. O padrão vem do CSS. */
+  brandLogoHeight?: number;
   /** Sistemas que não devem aparecer no trocador deste produto. */
   hiddenSystems?: CoreSystemId[];
   user?: CoreUser | null;
@@ -77,6 +79,7 @@ const IconeLupa = () => (
 export function CoreHeader({
   system,
   systemUrls,
+  brandLogoHeight,
   hiddenSystems = [],
   user,
   organization = 'Sem Costura',
@@ -90,6 +93,10 @@ export function CoreHeader({
 }: CoreHeaderProps) {
   const [trocadorAberto, setTrocadorAberto] = useState(false);
   const [menuAberto, setMenuAberto] = useState(false);
+  const logoSize = brandLogoHeight === undefined ? undefined : {
+    width: Math.round(brandLogoHeight * 1695 / 267),
+    height: brandLogoHeight,
+  };
 
   const atual = CORE_SYSTEMS.find((s) => s.id === system);
   const systems = CORE_SYSTEMS.filter((s) => !hiddenSystems.includes(s.id)).sort((a, b) => {
@@ -116,8 +123,20 @@ export function CoreHeader({
 
   return (
     <header className={`core-header${sticky ? '' : ' core-header--static'}`}>
-      <a className="core-header__mark" href={systemUrls[system] ?? '#'} aria-label="CORERX · início">
-        <img className="core-header__logo" src={coreRxLogoUrl} alt="" />
+      <a
+        className="core-header__mark"
+        href={systemUrls[system] ?? '#'}
+        aria-label="CORERX · início"
+        style={logoSize && { width: 'auto', paddingInline: '0.875rem' }}
+      >
+        <img
+          className="core-header__logo"
+          src={coreRxLogoUrl}
+          alt=""
+          width={logoSize?.width}
+          height={logoSize?.height}
+          style={logoSize && { ...logoSize, display: 'block', maxWidth: 'none', objectFit: 'contain' }}
+        />
       </a>
 
       {/* ── Trocador de ambiente ─────────────────────────────────────── */}
