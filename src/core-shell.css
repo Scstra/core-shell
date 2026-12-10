@@ -20,9 +20,8 @@
   --core-accent-fg: #ffffff;
   --core-hover: #f5f5f6;
 
-  --core-header-h: 80px;
-  /* Largura da célula da marca — acompanha o trilho lateral do sistema, para o
-     "C" ficar sobre os ícones e a palavra CORE se fechar na horizontal. */
+  --core-header-h: 44px;
+  /* Largura do trilho lateral dos sistemas que o utilizam. */
   --core-rail-w: 88px;
   --core-radius: 8px;
   --core-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
@@ -47,7 +46,9 @@
   /* `--core-header-h` continua valendo mesmo sem fixar: os sistemas usam a
      variável para dimensionar o trilho lateral. */
   display: flex;
+  flex: 0 0 auto;
   align-items: stretch;
+  box-sizing: border-box;
   height: var(--core-header-h);
   background: var(--core-bg);
   color: var(--core-fg);
@@ -66,9 +67,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 188px;
   box-sizing: border-box;
-  padding: 0 18px;
+  padding: 0 0.875rem;
   border-right: 1px solid var(--core-border);
   flex-shrink: 0;
   color: inherit;
@@ -77,9 +77,7 @@
 
 .core-header__logo {
   display: block;
-  width: 100%;
-  height: auto;
-  max-height: 28px;
+  max-width: none;
   object-fit: contain;
 }
 
@@ -157,8 +155,9 @@
   align-items: center;
   gap: 18px;
   padding: 0 26px;
-  flex-shrink: 0;
+  flex-shrink: 1;
   min-width: 0;
+  max-width: 26vw;
 }
 
 .core-header__sep { color: var(--core-muted); }
@@ -183,7 +182,7 @@
   flex: 1 1 auto;
   min-width: 0;
   max-width: 460px;
-  height: 44px;
+  height: 34px;
   margin: 0 26px;
   padding: 0 16px;
   background: var(--core-bg);
@@ -258,7 +257,7 @@
 
 .core-header__menu {
   position: absolute;
-  top: calc(100% - 8px);
+  top: 100%;
   min-width: 304px;
   padding: 6px;
   background: var(--core-bg);
@@ -361,8 +360,8 @@
 
 .core-header__slot-badge {
   position: absolute;
-  top: 22px;
-  right: 14px;
+  top: 5px;
+  right: 7px;
   min-width: 17px;
   padding: 0 4px;
   border-radius: 999px;
@@ -388,6 +387,36 @@
 @media (max-width: 640px) {
   .core-header__search-label,
   .core-header__kbd { display: none; }
-  .core-header__search { flex: 0 0 auto; width: 44px; justify-content: center; }
-  .core-header__mark { width: 144px; padding: 0 14px; }
+  .core-header__search {
+    flex: 0 0 auto;
+    width: 44px;
+    height: var(--core-header-h);
+    justify-content: center;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .core-header__trigger,
+  .core-header__user-trigger { gap: 4px; padding-inline: 8px; }
+  .core-header__switcher .core-header__icon,
+  .core-header__user-trigger .core-header__chevron { display: none; }
+  .core-header__slot-button { width: 44px; }
+  .core-header__avatar { width: 28px; height: 28px; }
+  .core-header__switcher { position: static; }
+  .core-header__menu--systems {
+    left: 8px;
+    right: 8px;
+    min-width: 0;
+    max-height: calc(100dvh - var(--core-header-h) - 8px);
+    overflow-y: auto;
+  }
+  .core-header__spacer { min-width: 0; }
+}
+
+@media (max-width: 380px) {
+  .core-header__switcher,
+  .core-header__trigger { flex-shrink: 1; min-width: 0; }
+  .core-header__system { overflow: hidden; text-overflow: ellipsis; }
+  .core-header__trigger .core-header__chevron { display: none; }
+  .core-header__user-trigger { padding-inline: 6px; }
+  .core-header__avatar { width: 24px; height: 24px; }
 }

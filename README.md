@@ -11,6 +11,10 @@ etapa de build. Os consumidores são projetos Vite que já transpilam TSX, e
 uma etapa de build aqui só acrescentaria uma versão para manter desatualizada.
 Quem consumir por outro bundler precisa incluir este pacote na transpilação.
 
+O topo segue a referência do Insights: altura fixa de 44 px, marca de 14 px
+desde o primeiro quadro e busca em formato de lupa em telas estreitas.
+Use `--core-header-h` nos deslocamentos do menu lateral.
+
 ## Uso
 
 ```tsx
